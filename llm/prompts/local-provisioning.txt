@@ -1,0 +1,66 @@
+Quiero que generes un proyecto completo listo para subir a un repositorio Git que incluya un stack de inferencia local de LLM con observabilidad.
+
+Requisitos funcionales:
+
+* Usar Ollama como motor de inferencia
+* Incluir Open WebUI como interfaz web
+* Permitir configurar el modelo a usar mediante un archivo .env
+* Incluir un docker-compose.yml completamente funcional
+* Añadir soporte para GPU NVIDIA (runtime nvidia o equivalente moderno)
+
+Infraestructura:
+
+* Añadir un reverse proxy sencillo con Nginx
+* No usar configuraciones excesivamente complejas (mantener base limpia)
+* Incluir logs de Nginx persistidos en volumen
+
+Observabilidad:
+
+* Incluir Prometheus para scraping de métricas
+* Incluir Grafana con provisioning automático
+* Añadir exporter de GPU (dcgm-exporter)
+* Crear un exporter custom de Ollama que:
+  * mida latencia real
+  * cuente requests
+  * estime tokens generados desde eval_count
+* Configurar Prometheus para recoger métricas de:
+
+  * GPU
+  * Ollama exporter
+
+Dashboards:
+
+* Crear dashboards de Grafana tipo “Datadog-like” que incluyan:
+
+  * requests por segundo
+  * latencia
+  * tokens por segundo
+  * uso de GPU
+* Provisionar automáticamente los dashboards
+
+Estructura del repositorio:
+
+* Separar configuración por carpetas (nginx, prometheus, grafana, exporter)
+* Incluir .gitignore adecuado
+* Incluir persistencia de datos (carpetas data/)
+* Código limpio y mantenible
+
+README.md:
+
+Debe incluir:
+
+* descripción del proyecto
+* instrucciones de uso paso a paso
+* requisitos hardware (CPU, RAM, GPU recomendada)
+* requisitos software (Docker, NVIDIA toolkit)
+* consumo estimado de recursos
+* explicación de métricas disponibles
+* explicación del exporter de Ollama
+* cómo cambiar el modelo
+
+Salida esperada:
+
+* Generar todos los archivos necesarios
+* Estructura completa del proyecto
+* Listo para ejecutar con docker compose up -d
+* Sin explicaciones adicionales fuera del contenido del repositorio
